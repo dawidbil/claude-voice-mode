@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "Voice-to-TUI Keystroke Injector for Claude Code"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "pexpect>=4.9.0",
+    "pywinpty>=3.0.0",
+]
 
 [dependency-groups]
 dev = [

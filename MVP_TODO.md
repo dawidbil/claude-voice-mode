@@ -6,6 +6,14 @@
 
 ## Progress Tracking
 
+### Phase 0: Setup and Configuration ✅
+- [x] **Core Dependencies** - Added pexpect>=4.9, pywinpty>=2.0
+- [x] **Configuration Classes** (`src/core/config.py`)
+  - [x] TuiSessionConfig - Process, terminal, and input mode configuration
+  - [x] VoiceConfig - Wake words, audio, and speech-to-text configuration
+  - [x] InputModeConfig - Natural typing and paste mode configuration
+- [x] **Development Environment** - Type checking, linting, testing setup
+
 ### Phase 1: Core PTY/ConPTY Infrastructure ⏳
 - [ ] **TuiSession Class** (`src/core/session.py`)
   - [ ] `start()` - spawn Claude Code under PTY/ConPTY using pexpect
@@ -15,12 +23,14 @@
   - [ ] Basic error handling and cleanup
   - [ ] Cross-platform support (Linux PTY, Windows ConPTY)
 
-- [ ] **Key Mapper Module** (`src/core/key_mapper.py`)
-  - [ ] Essential keys: `enter` → `\r`, `tab` → `\t`, `shift+tab` → `ESC[Z`
-  - [ ] Arrow keys: `left/right/up/down` → `ESC[D/C/A/B`
-  - [ ] Modified keys: `ctrl+left/right` → `ESC[1;5D/C`, `alt+m` → `ESC+m`
-  - [ ] Backspace detection and caching (0x7F vs 0x08 probe)
-  - [ ] Support for modifier combinations (`;2` Shift, `;5` Ctrl, etc.)
+- [x] **Key Mapper Module** (`src/core/key_mapper.py`)
+  - [x] Essential keys: `enter` → `\r`, `tab` → `\t`, `shift+tab` → `ESC[Z`
+  - [x] Arrow keys: `left/right/up/down` → `ESC[D/C/A/B`
+  - [x] Modified keys: `ctrl+left/right` → `ESC[1;5D/C`, `alt+m` → `ESC+m`
+  - [x] Backspace detection and caching (0x7F vs 0x08 probe)
+  - [x] Support for modifier combinations (`;2` Shift, `;5` Ctrl, etc.)
+  - [x] Single character mapping (a-z, A-Z, 0-9, symbols with case preservation)
+  - [x] Comprehensive unit tests (20 test cases, 100% coverage)
 
 - [ ] **Input Controller** (`src/core/input_modes.py`)
   - [ ] Natural typing mode with configurable delays (3-15ms between chars)
