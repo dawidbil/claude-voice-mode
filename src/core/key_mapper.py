@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import time
-from typing import Optional
 
 
 class KeyMapper:
     """Maps logical key names to terminal byte sequences."""
 
     # Core key mappings following xterm VT conventions
-    _BASE_KEYS = {
+    _BASE_KEYS: dict[str, bytes] = {
         # Basic keys
         "enter": b"\r",
         "tab": b"\t",
@@ -32,7 +31,7 @@ class KeyMapper:
     # Modifier codes for arrow keys and other modified sequences
     # Format: ESC[1;{modifier_code}{key_code}
     # Note: Keys are normalized (alphabetically sorted)
-    _MODIFIER_CODES = {
+    _MODIFIER_CODES: dict[str, int] = {
         "shift": 2,
         "alt": 3,
         "alt+shift": 4,
@@ -43,7 +42,7 @@ class KeyMapper:
     }
 
     # Arrow key codes for modified variants
-    _ARROW_CODES = {
+    _ARROW_CODES: dict[str, str] = {
         "left": "D",
         "right": "C",
         "up": "A",
@@ -52,7 +51,7 @@ class KeyMapper:
 
     def __init__(self) -> None:
         """Initialize key mapper with backspace detection cache."""
-        self._backspace_cache: Optional[bytes] = None
+        self._backspace_cache: bytes | None = None
         self._backspace_cache_time: float = 0
         self._cache_duration: float = 300  # 5 minutes
 

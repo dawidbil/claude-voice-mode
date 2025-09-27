@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
-from typing import Literal, Optional
+from typing import Literal
 
 
 @dataclass
@@ -13,7 +13,7 @@ class TuiSessionConfig:
 
     # Process configuration
     command: list[str] = field(default_factory=lambda: ["claude-code"])
-    cwd: Optional[str] = None
+    cwd: str | None = None
     env: dict[str, str] = field(default_factory=dict)
 
     # Terminal configuration
@@ -43,7 +43,7 @@ class TuiSessionConfig:
 
         # Validate encoding
         try:
-            "test".encode(self.encoding)
+            _ = "test".encode(self.encoding)
         except LookupError:
             raise ValueError(f"Unknown encoding: {self.encoding}")
 
@@ -166,6 +166,6 @@ class InputModeConfig:
 
         # Validate encoding
         try:
-            "test".encode(self.encoding)
+            _ = "test".encode(self.encoding)
         except LookupError:
             raise ValueError(f"Unknown encoding: {self.encoding}")

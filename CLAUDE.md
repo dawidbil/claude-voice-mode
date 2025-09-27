@@ -18,7 +18,7 @@ uv sync
 uv add --group dev basedpyright ruff
 
 # Run type checking
-uv run pyright
+uv run basedpyright
 
 # Run linting
 uv run ruff check
@@ -113,7 +113,7 @@ Before implementing features, examine `legacy/` equivalents and decide whether t
 
 ```bash
 # Type checking
-uv run pyright
+uv run basedpyright
 
 # Linting and formatting
 uv run ruff check

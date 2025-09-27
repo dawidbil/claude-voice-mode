@@ -2,13 +2,8 @@
   "include": ["src"],
   "exclude": ["**/__pycache__", "legacy/**"],
   "pythonVersion": "3.11",
-  "typeCheckingMode": "basic",
+  "typeCheckingMode": "recommended",
   "reportMissingTypeStubs": false,
-  "reportUnknownMemberType": false,
-  "reportUnknownVariableType": false,
-  "reportUnknownArgumentType": false,
-  "reportUnknownParameterType": false,
-  "reportMissingParameterType": false,
   "reportMissingImports": false,
   "stubPath": ""
 }
