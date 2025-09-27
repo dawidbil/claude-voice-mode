@@ -1,0 +1,19 @@
+[project]
+name = "voice-tui-injector"
+version = "0.1.0"
+description = "Voice-to-TUI Keystroke Injector for Claude Code"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.31.5",
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+    "ruff>=0.13.2",
+]
+
+[tool.ruff.lint]
+# Ignore E402 (module level import not at top) for files that need path manipulation
+per-file-ignores = {}
